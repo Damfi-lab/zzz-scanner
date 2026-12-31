@@ -18,21 +18,6 @@ The button at the top of the screen switches between English and Russian.
 If Android closes the apps while you play, lock both in the recent apps list or remove their
 battery restrictions.
 
-## Building
-`./build.sh` (Ubuntu/Debian packages: android-sdk-platform-23 aapt apksigner zipalign
-dalvik-exchange openjdk). A new signing key is generated if `debug.keystore` is missing.
-
-## Test (synthetic session)
-    javac -encoding UTF-8 -d /tmp/t src/dev/zzzscan/core/*.java test/PipelineTest.java && java -cp /tmp/t PipelineTest
-
-## Game updates
-The app fetches datamine.json and nap.json from the original repository at startup. If the game
-changes the algorithm itself, the code has to be updated.
-
-## Android client key
-The Android client creates client_rand_key from seed = -1, not from the current time as the PC
-client does.
-
 ## Differences from the original
 Re-login and reconnection are handled, duplicates are removed, unknown items are skipped instead of
 causing a crash, and there are "Share" and "Save to file" actions. The --refresh-seed command was not
